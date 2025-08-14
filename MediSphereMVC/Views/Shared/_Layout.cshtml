@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MediSphere</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/MediSphere.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdn.datatables.net/1.13.3/css/jquery.dataTables.min.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MediSphere</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Customer" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <!-- Admin Panel -->
+                        @if (User.IsInRole(SD.Role_Admin))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Admin Panel
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="AIAssistants" asp-action="Index">AI Assistants</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Attendance" asp-action="Index">Attendance</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Employees" asp-action="Index">Employees</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="MedicalReports" asp-action="Index">Medical Reports</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Medications" asp-action="Index">Medications</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Patients" asp-action="Index">Patients</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Prescriptions" asp-action="Index">Prescriptions</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Schedules" asp-action="Index">Schedules</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Shifts" asp-action="Index">Shifts</a></li>
+                                </ul>
+                            </li>
+                        }
+                        <!-- Doctor Panel -->
+                        @if (User.IsInRole(SD.Role_Doctor))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="doctorDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Doctor Panel
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="doctorDropdown">
+                                    <li><a class="dropdown-item" asp-area="Doctor" asp-controller="MedicalReports" asp-action="Index">Medical Reports</a></li>
+                                    <li><a class="dropdown-item" asp-area="Doctor" asp-controller="Patients" asp-action="Index">Patients</a></li>
+                                    <li><a class="dropdown-item" asp-area="Doctor" asp-controller="Prescriptions" asp-action="Index">Prescriptions</a></li>
+                                </ul>
+                            </li>
+                        }
+                        <!-- Nurse Panel -->
+                        @if (User.IsInRole(SD.Role_Nurse))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="nurseDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Nurse Panel
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="nurseDropdown">
+                                    <li><a class="dropdown-item" asp-area="Nurses" asp-controller="Appointments" asp-action="Index">Appointments</a></li>
+                                    <li><a class="dropdown-item" asp-area="Nurses" asp-controller="Attendance" asp-action="Index">Attendance</a></li>
+                                    <li><a class="dropdown-item" asp-area="Nurses" asp-controller="Medications" asp-action="Index">Medications</a></li>
+                                </ul>
+                            </li>
+                        }
+                        <!-- Patient Panel -->
+                        @if (User.IsInRole(SD.Role_Patient))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="patientDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Patient Panel
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="patientDropdown">
+                                    <li><a class="dropdown-item" asp-area="Patient" asp-controller="Appointments" asp-action="Index">Appointments</a></li>
+                                    <li><a class="dropdown-item" asp-area="Patient" asp-controller="MedicalReports" asp-action="Index">Medical Reports</a></li>
+                                    <li><a class="dropdown-item" asp-area="Patient" asp-controller="Prescriptions" asp-action="Index">Prescriptions</a></li>
+                                    <li><a class="dropdown-item" asp-area="Patient" asp-controller="Profile" asp-action="Index">Profile</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul> 
+
+
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            <partial name="_Notification" />
+            @RenderBody()
+        </main>
+    </div>
+
+ 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="//cdn.datatables.net/1.13.3/js/jquery.dataTables.min.js" asp-append-version="true"></script>
+    <script src="https://cdn.tiny.cloud/1/g28lhnxtlihu4l4a381gw7tz47voznshwbi10lmsvlekrfme/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

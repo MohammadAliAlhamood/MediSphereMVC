@@ -1,0 +1,68 @@
+﻿@model MediSphere.Models.PatientManagement.Patient
+
+@{
+    ViewData["Title"] = "Patient Details";
+}
+
+<h2 class="text-2xl font-bold mb-4">Patient Details</h2>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to List
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>@Model.FullName</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Gender:</strong> @Model.Gender</p>
+        <p><strong>Birth Date:</strong> @Model.BirthDate.ToString("yyyy-MM-dd")</p>
+        <p><strong>Medical History:</strong> @Model.MedicalHistory</p>
+    </div>
+</div>
+
+<h3 class="mt-4">Appointments</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appointment in Model.Appointments)
+        {
+            <tr>
+                <td>@appointment.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@appointment.Status</td>
+                <td>@appointment.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3 class="mt-4">Medical Reports</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Diagnosis</th>
+            <th>Treatment</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var report in Model.MedicalReports)
+        {
+            <tr>
+                <td>@report.DateCreated.ToString("yyyy-MM-dd")</td>
+                <td>@report.Diagnosis</td>
+                <td>@report.Treatment</td>
+            </tr>
+        }
+    </tbody>
+</table>

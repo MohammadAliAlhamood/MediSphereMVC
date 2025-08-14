@@ -1,0 +1,77 @@
+﻿@model MediSphere.Models.MedicationManagement.Prescription
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add New Prescription" : "Edit Prescription";
+}
+
+<h2 class="text-2xl font-bold mb-4">@ViewData["Title"]</h2>
+
+<form asp-action="Upsert" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group mb-3">
+        <label asp-for="PatientId" class="form-label">Patient</label>
+        <select asp-for="PatientId" asp-items="@(new SelectList(ViewBag.PatientList, "Id", "FullName"))" class="form-control">
+            <option value="">-- Select Patient --</option>
+        </select>
+        <span asp-validation-for="PatientId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="DateIssued" class="form-label">Date Issued</label>
+        <input asp-for="DateIssued" class="form-control" type="date" />
+        <span asp-validation-for="DateIssued" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Prescription Items</label>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Medication</th>
+                    <th>Dosage</th>
+                    <th>Frequency</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="prescription-items">
+                @if (Model.PrescriptionItems != null)
+                {
+                    foreach (var item in Model.PrescriptionItems)
+                    {
+                        <tr>
+                            <td>@item.Medication.Name</td>
+                            <td>@item.Dosage</td>
+                            <td>@item.Frequency</td>
+                            <td>
+                                <button type="button" class="btn btn-danger btn-sm remove-item">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Save
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Logic to handle adding and removing prescription items dynamically
+            $('.remove-item').click(function () {
+                $(this).closest('tr').remove();
+            });
+        });
+    </script>
+}

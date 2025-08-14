@@ -1,0 +1,69 @@
+﻿@model IEnumerable<MediSphere.Models.PatientManagement.Appointment>
+
+@{
+    ViewData["Title"] = "My Appointments";
+}
+
+<h2 class="text-2xl font-bold mb-4">My Appointments</h2>
+
+<div class="mb-3">
+    <a asp-action="Upsert" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Book a New Appointment
+    </a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Appointment Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>@appointment.Id</td>
+                <td>@appointment.Patient.FullName</td>
+                <td>@appointment.AppointmentDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@appointment.Status</td>
+                <td>
+                    <a asp-action="Upsert" asp-route-id="@appointment.Id" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <button class="btn btn-sm btn-danger delete-button" data-id="@appointment.Id">
+                        <i class="fas fa-trash"></i> Cancel
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".delete-button").click(function () {
+                var id = $(this).data("id");
+                if (confirm("Are you sure you want to cancel this appointment?")) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Delete", "Appointments")',
+                        data: { id: id, __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() },
+                        success: function (response) {
+                            if (response.success) {
+                                alert(response.message);
+                                location.reload();
+                            } else {
+                                alert(response.message);
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

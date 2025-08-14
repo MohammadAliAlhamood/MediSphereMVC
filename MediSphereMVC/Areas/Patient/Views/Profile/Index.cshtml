@@ -1,0 +1,88 @@
+﻿@model MediSphere.Models.PatientManagement.Patient
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h2>My Profile</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Patient Information</h5>
+
+        <div class="mb-3">
+            <p><strong>Full Name:</strong> @Model.FullName</p>
+            <p><strong>Gender:</strong> @Model.Gender</p>
+            <p><strong>Date of Birth:</strong> @Model.BirthDate.ToString("yyyy-MM-dd")</p>
+            <p><strong>Phone Number:</strong> @Model.PhoneNumber</p>
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>Medical History:</strong> @Model.MedicalHistory</p>
+        </div>
+
+        <h5 class="mt-4">Appointments</h5>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Appointment Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Appointments.Any())
+                {
+                    foreach (var appointment in Model.Appointments)
+                    {
+                        <tr>
+                            <td>@appointment.Id</td>
+                            <td>@appointment.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                            <td>@appointment.Status</td>
+                            <td>@appointment.Notes</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No appointments found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <h5 class="mt-4">Medical Reports</h5>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Date Created</th>
+                    <th>Diagnosis</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.MedicalReports.Any())
+                {
+                    foreach (var report in Model.MedicalReports)
+                    {
+                        <tr>
+                            <td>@report.Id</td>
+                            <td>@report.DateCreated.ToString("yyyy-MM-dd")</td>
+                            <td>@report.Diagnosis</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">No medical reports found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <a asp-action="Edit" class="btn btn-primary mt-3">
+            <i class="fas fa-edit"></i> Edit Profile
+        </a>
+    </div>
+</div>

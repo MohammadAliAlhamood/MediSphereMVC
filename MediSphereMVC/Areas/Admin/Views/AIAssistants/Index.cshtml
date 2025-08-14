@@ -1,0 +1,67 @@
+﻿@model IEnumerable< AIAssistant>
+
+@{
+    ViewData["Title"] = "AI Assistants";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>AI Assistants</h2>
+            <a asp-action="Upsert" class="btn btn-primary mb-3">
+                <i class="fas fa-plus"></i> Add New Assistant
+            </a>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Patient Name</th>
+                        <th>Recommendation</th>
+                        <th>Date Suggested</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.Patient.FullName</td>
+                            <td>@item.Recommendation</td>
+                            <td>@item.DateSuggested.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                <a asp-action="Upsert" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <button class="btn btn-sm btn-danger btn-delete" data-id="@item.Id">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.btn-delete').click(function () {
+                const id = $(this).data('id');
+                if (confirm('Are you sure you want to delete this item?')) {
+                    $.post('@Url.Action("Delete")', { id: id })
+                        .done(function (response) {
+                            if (response.success) {
+                                location.reload();
+                            } else {
+                                alert(response.message);
+                            }
+                        });
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,46 @@
+﻿@model AIAssistant
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create AI Assistant" : "Edit AI Assistant";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+    <form asp-action="Upsert" method="post">
+        <div class="form-group">
+            <label asp-for="PatientId" class="form-label">Patient</label>
+            <select asp-for="PatientId" class="form-control" asp-items="@(new SelectList(ViewBag.Patients, "Id", "FullName"))">
+                <option value="">-- Select Patient --</option>
+            </select>
+            <span asp-validation-for="PatientId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label asp-for="Recommendation" class="form-label">Recommendation</label>
+            <textarea asp-for="Recommendation" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Recommendation" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label asp-for="DateSuggested" class="form-label">Date Suggested</label>
+            <input asp-for="DateSuggested" class="form-control" type="date" />
+            <span asp-validation-for="DateSuggested" class="text-danger"></span>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

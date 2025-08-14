@@ -1,0 +1,63 @@
+﻿@model IEnumerable<MediSphereMVC.Models.ViewModels.ScheduleViewModel>
+
+@{
+    ViewData["Title"] = "Schedules Management";
+}
+
+<h2>Schedules Management</h2>
+
+<a asp-area="Admin" asp-controller="Schedules" asp-action="Upsert" class="btn btn-primary mb-3">+ Create New Schedule</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Shift Type</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int index = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@index++</td>
+                    <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.ShiftType</td>
+                    <td>
+                        <a asp-area="Admin" asp-controller="Schedules" asp-action="Upsert" asp-route-id="@index" class="btn btn-warning btn-sm">Edit</a>
+                        <button class="btn btn-danger btn-sm" onclick="deleteSchedule(@item.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center">No schedules found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        function deleteSchedule(id) {
+            if (confirm("Are you sure you want to delete this schedule?")) {
+                $.post('@Url.Action("Delete", "Schedules", new { area = "Admin" })', { id: id }, function (data) {
+                    if (data.success) {
+                        alert(data.message);
+                        location.reload();
+                    } else {
+                        alert(data.message);
+                    }
+                });
+            }
+        }
+    </script>
+}

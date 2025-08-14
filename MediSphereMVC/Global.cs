@@ -1,0 +1,21 @@
+﻿global using MediSphere.Models;
+global using MediSphere.Models.AIAssistant;
+global using MediSphere.Models.HRManagement;
+global using MediSphere.Models.MedicalReportManagement;
+global using MediSphere.Models.MedicationManagement;
+global using MediSphere.Models.PatientManagement;
+global using MediSphere.Models.ShiftandScheduleManagement;
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore;
+global using MediSphere.DataAccess.Repository;
+global using MediSphere.DataAccess.Repository.IRepository;
+global using MediSphere.DataAcess.Data;
+global using Microsoft.AspNetCore.Identity.UI.Services;
+global using MediSphere.Utility;
+global using System.ComponentModel.DataAnnotations;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.Authorization;
+
+global using MediSphereMVC.DataAccess.Repository;
+global using MediSphereMVC.DataAccess.Repository.IRepository;

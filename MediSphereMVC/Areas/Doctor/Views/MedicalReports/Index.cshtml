@@ -1,0 +1,69 @@
+﻿@model IEnumerable<MediSphere.Models.MedicalReportManagement.MedicalReport>
+
+@{
+    ViewData["Title"] = "Medical Reports";
+}
+
+<h2 class="text-2xl font-bold mb-4">Medical Reports</h2>
+
+<div class="mb-3">
+    <a asp-action="Upsert" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add New Medical Report
+    </a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Date Created</th>
+            <th>Diagnosis</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var report in Model)
+        {
+            <tr>
+                <td>@report.Id</td>
+                <td>@report.Patient.FullName</td>
+                <td>@report.DateCreated.ToString("yyyy-MM-dd")</td>
+                <td>@report.Diagnosis</td>
+                <td>
+                    <a asp-action="Upsert" asp-route-id="@report.Id" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <button class="btn btn-sm btn-danger delete-button" data-id="@report.Id">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".delete-button").click(function () {
+                var id = $(this).data("id");
+                if (confirm("Are you sure you want to delete this report?")) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Delete", "MedicalReports")',
+                        data: { id: id, __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() },
+                        success: function (response) {
+                            if (response.success) {
+                                alert(response.message);
+                                location.reload();
+                            } else {
+                                alert(response.message);
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

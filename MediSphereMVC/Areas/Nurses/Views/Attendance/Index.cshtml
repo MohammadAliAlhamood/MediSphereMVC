@@ -1,0 +1,74 @@
+﻿@model IEnumerable<MediSphere.Models.HRManagement.Attendance>
+
+@{
+    ViewData["Title"] = "Attendance Records";
+}
+
+<h2 class="text-2xl font-bold mb-4">Attendance Records</h2>
+
+<div class="mb-3">
+    <a asp-action="Upsert" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add New Attendance Record
+    </a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Employee Name</th>
+            <th>Date</th>
+            <th>Is Present</th>
+            <th>Remarks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var record in Model)
+        {
+            <tr>
+                <td>@record.Id</td>
+                <td>@record.Employee.FullName</td>
+                <td>@record.Date.ToString("yyyy-MM-dd")</td>
+                <td>@(record.IsPresent ? "Yes" : "No")</td>
+                <td>@record.Remarks</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@record.Id" class="btn btn-sm btn-info">
+                        <i class="fas fa-info-circle"></i> Details
+                    </a>
+                    <a asp-action="Upsert" asp-route-id="@record.Id" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <button class="btn btn-sm btn-danger delete-button" data-id="@record.Id">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".delete-button").click(function () {
+                var id = $(this).data("id");
+                if (confirm("Are you sure you want to delete this record?")) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("Delete", "Attendance")',
+                        data: { id: id, __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() },
+                        success: function (response) {
+                            if (response.success) {
+                                alert(response.message);
+                                location.reload();
+                            } else {
+                                alert(response.message);
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

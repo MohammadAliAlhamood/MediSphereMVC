@@ -1,0 +1,58 @@
+﻿@model  MedicalReport
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create Medical Report" : "Edit Medical Report";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+    <form asp-action="Upsert" method="post">
+        <div class="form-group">
+            <label asp-for="PatientId" class="form-label">Patient</label>
+            <select asp-for="PatientId" class="form-control" asp-items="@(new SelectList(ViewBag.PatientList, "Id", "FullName"))">
+                <option value="">-- Select Patient --</option>
+            </select>
+            <span asp-validation-for="PatientId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label asp-for="DateCreated" class="form-label">Date Created</label>
+            <input asp-for="DateCreated" class="form-control" type="date" />
+            <span asp-validation-for="DateCreated" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label asp-for="Diagnosis" class="form-label">Diagnosis</label>
+            <textarea asp-for="Diagnosis" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Diagnosis" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label asp-for="Treatment" class="form-label">Treatment</label>
+            <textarea asp-for="Treatment" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Treatment" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label asp-for="Notes" class="form-label">Notes</label>
+            <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

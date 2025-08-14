@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "MediSphere - ChatBot";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">مرحباً بك في MediSphere</h1>
+    <p class="text-center">اسألني عن التطبيق وسأساعدك.</p>
+
+    <!-- واجهة بوت الشات -->
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        <div id="chatContainer" class="mb-3" style="height: 300px; overflow-y: auto; border: 1px solid #ddd; border-radius: 5px; padding: 10px;">
+            <!-- الرسائل ستظهر هنا -->
+        </div>
+        <div class="input-group">
+            <input type="text" id="userMessage" class="form-control" placeholder="اكتب رسالتك هنا..." />
+            <button id="sendMessage" class="btn btn-primary">إرسال</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('sendMessage').addEventListener('click', function () {
+            const userMessage = document.getElementById('userMessage').value.trim();
+            if (userMessage) {
+                appendMessage(userMessage, 'user');
+                document.getElementById('userMessage').value = '';
+
+                // إرسال الرسالة إلى الخادم
+                fetch('@Url.Action("ChatBotResponse", "Home", new { area = "Customer" })', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userMessage })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    appendMessage(data.message, 'bot');
+                })
+                .catch(error => {
+                    appendMessage('حدث خطأ أثناء الاتصال بالسيرفر.', 'bot');
+                });
+            }
+        });
+
+        function appendMessage(message, sender) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageElement = document.createElement('div');
+            messageElement.className = sender === 'user' ? 'text-end mb-2' : 'text-start mb-2';
+            messageElement.innerHTML = `<span class="badge bg-${sender === 'user' ? 'primary' : 'secondary'}">${message}</span>`;
+            chatContainer.appendChild(messageElement);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    </script>
+}
